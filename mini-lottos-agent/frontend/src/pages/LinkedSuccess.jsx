@@ -68,6 +68,19 @@ export default function LinkedSuccess() {
           </div>
         </div>
 
+        {data.ticketNumber && (
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6 text-center">
+            <p className="text-xs font-semibold text-gray-500 mb-3">Ticket QR Code</p>
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(data.ticketNumber)}`}
+              alt={`QR for ${data.ticketNumber}`}
+              className="w-36 h-36 mx-auto"
+            />
+            <p className="text-sm font-bold text-gray-700 mt-2">{data.ticketNumber}</p>
+            <p className="text-[10px] text-gray-400 mt-1">Show this to the user or print on receipt</p>
+          </div>
+        )}
+
         <button
           onClick={handlePrint}
           className="w-full bg-primary text-white font-bold text-sm py-3.5 rounded-xl hover:bg-primary-dark transition-colors flex items-center justify-center gap-2 mb-3"

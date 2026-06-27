@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const User = require('../models/User');
+const Notification = require('../models/Notification');
 
 const register = async (req, res) => {
   try {
@@ -18,6 +19,12 @@ const register = async (req, res) => {
         user.userIdCode = String(randomNum).slice(0, 4) + '-' + String(randomNum).slice(4);
         await user.save();
       }
+      await Notification.create({
+        userId: user._id,
+        type: 'info',
+        title: 'Account Linked',
+        message: `Agent ${req.agent.name || req.agent.agentId} has linked your account to their agency.`
+      });
       return res.status(200).json({
         success: true,
         message: 'User found and linked to your agency',
@@ -41,6 +48,13 @@ const register = async (req, res) => {
       state: 'Kerala',
       userIdCode,
       agentId: req.agent.agentId
+    });
+
+    await Notification.create({
+      userId: user._id,
+      type: 'info',
+      title: 'Welcome to Mini Lottos!',
+      message: `Agent ${req.agent.name || req.agent.agentId} has registered you. Start playing and winning!`
     });
 
     res.status(201).json({

@@ -93,7 +93,7 @@ const linkTicket = async (req, res) => {
       userId: user._id,
       type: 'info',
       title: 'New Ticket Purchased',
-      message: `Your agent has purchased a new ticket for you. Ticket #${ticket.ticketNumber}`
+      message: `Agent ${req.agent.name || req.agent.agentId} has purchased a new ticket for you. Ticket #${ticket.ticketNumber}`
     });
 
     res.json(ticket);
@@ -190,6 +190,52 @@ const scanTicket = async (req, res) => {
   }
 };
 
+const scanTicketByCode = async (req, res) => {
+  try {
+    const { code } = req.body;
+    if (!code) {
+      return res.status(400).json({ message: 'Scan code is required' });
+    }
+
+    const ticket = await Ticket.findOne({ ticketNumber: code.toUpperCase().trim() })
+      .populate('userId', 'name phone');
+
+    if (!ticket) {
+      return res.status(404).json({ message: 'Ticket not found' });
+    }
+
+    if (ticket.agentId !== req.agent.agentId) {
+      return res.status(403).json({ message: 'This ticket belongs to another agent' });
+    }
+
+    let result;
+    if (ticket.status === 'won') {
+      result = 'Winner!';
+    } else if (ticket.status === 'lost') {
+      result = 'Not a winning ticket';
+    } else if (ticket.status === 'pending') {
+      result = 'Not yet linked to a user';
+    } else {
+      result = 'Draw pending';
+    }
+
+    res.json({
+      _id: ticket._id,
+      ticketNumber: ticket.ticketNumber,
+      numbers: ticket.numbers,
+      status: ticket.status,
+      result,
+      prize: ticket.prize,
+      category: ticket.category,
+      price: ticket.price,
+      drawDate: ticket.drawDate,
+      user: ticket.userId ? { name: ticket.userId.name, phone: ticket.userId.phone } : null
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 const markContacted = async (req, res) => {
   try {
     const { id } = req.params;
@@ -207,6 +253,15 @@ const markContacted = async (req, res) => {
     await ticket.save();
 
     await WinnerAlert.updateMany({ ticketId: id }, { contacted: true });
+
+    if (ticket.userId) {
+      await Notification.create({
+        userId: ticket.userId,
+        type: 'win',
+        title: 'Prize Claim Confirmed',
+        message: `Agent ${req.agent.name || req.agent.agentId} has confirmed your winning prize of ₹${ticket.prize?.toLocaleString('en-IN') || ticket.prize} for Ticket #${ticket.ticketNumber}.`
+      });
+    }
 
     res.json({ message: 'Marked as contacted', ticket });
   } catch (error) {

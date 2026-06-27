@@ -10,6 +10,7 @@ const ticketRoutes = require('./routes/ticketRoutes');
 const drawRoutes = require('./routes/drawRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const rewardRoutes = require('./routes/rewardRoutes');
+const gameRoutes = require('./routes/gameRoutes');
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use('/api/tickets', ticketRoutes);
 app.use('/api/draws', drawRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/rewards', rewardRoutes);
+app.use('/api/games', gameRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Mini Lottos User API Running' });

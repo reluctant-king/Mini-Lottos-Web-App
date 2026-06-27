@@ -25,7 +25,7 @@ export default function EditProfile() {
         email: user.email || '',
         district: user.district || '',
         state: user.state || '',
-        dob: user.dob ? (typeof user.dob === 'string' ? user.dob : user.dob.split('T')[0]) : '',
+        dob: user.dob ? user.dob.split('T')[0] : '',
         gender: user.gender || '',
       });
     }

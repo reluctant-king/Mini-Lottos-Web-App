@@ -101,35 +101,20 @@ export default function TicketDetail() {
           )}
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6">
-          <h3 className="font-bold text-gray-800 mb-4">Ticket QR Code</h3>
-          <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
-            <div className="w-48 h-48 relative">
-              <svg viewBox="0 0 100 100" className="w-full h-full">
-                <rect x="5" y="5" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="30" y="5" width="15" height="15" fill="#333" rx="1" />
-                <rect x="50" y="5" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="75" y="5" width="20" height="20" fill="#333" rx="1" />
-                <rect x="5" y="30" width="15" height="15" fill="#333" rx="1" />
-                <rect x="25" y="30" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="50" y="30" width="15" height="15" fill="#333" rx="1" />
-                <rect x="70" y="30" width="25" height="20" fill="#F97316" rx="2" />
-                <rect x="5" y="50" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="30" y="50" width="15" height="15" fill="#333" rx="1" />
-                <rect x="50" y="50" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="75" y="55" width="20" height="15" fill="#333" rx="1" />
-                <rect x="5" y="75" width="20" height="20" fill="#F97316" rx="2" />
-                <rect x="30" y="75" width="25" height="20" fill="#333" rx="1" />
-                <rect x="60" y="75" width="15" height="15" fill="#F97316" rx="2" />
-                <rect x="80" y="75" width="15" height="20" fill="#333" rx="1" />
-                <rect x="50" y="70" width="5" height="5" fill="#F97316" rx="1" />
-              </svg>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <QrCode size={32} className="text-orange-500 opacity-50" />
-              </div>
+        {ticket.ticketNumber && (
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6">
+            <h3 className="font-bold text-gray-800 mb-4">Ticket QR Code</h3>
+            <p className="text-xs text-gray-400 mb-4 text-center">Show this code to your agent to scan</p>
+            <div className="flex items-center justify-center p-4 bg-white rounded-xl border border-gray-200">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(ticket.ticketNumber)}`}
+                alt={`QR Code for ${ticket.ticketNumber}`}
+                className="w-48 h-48"
+              />
             </div>
+            <p className="text-center text-sm font-semibold text-gray-600 mt-3">{ticket.ticketNumber}</p>
           </div>
-        </div>
+        )}
 
         <div className="flex gap-3 mb-8">
           <button

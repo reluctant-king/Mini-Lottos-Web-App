@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PartyPopper, Star, Eye, ChevronRight, Sparkles } from 'lucide-react';
+import { PartyPopper, Star, Eye, ChevronRight, Sparkles, Gamepad2, Ticket } from 'lucide-react';
 import MobileLayout from '../components/MobileLayout';
 import BottomNav from '../components/BottomNav';
 import TopHeader from '../components/TopHeader';
@@ -63,7 +63,28 @@ export default function Home() {
 
         <div className="flex items-center gap-2 mb-4">
           <Star size={16} className="text-orange-500" fill="#F97316" />
-          <h2 className="font-bold text-gray-800">Featured Games</h2>
+          <h2 className="font-bold text-gray-800">Quick Actions</h2>
+        </div>
+
+        <div className="flex gap-3 mb-6">
+          <button
+            onClick={() => navigate('/games')}
+            className="flex-1 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl p-4 shadow-lg text-left relative overflow-hidden group"
+          >
+            <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-white/10 rounded-full" />
+            <Gamepad2 size={24} className="text-white mb-2" />
+            <p className="text-white font-bold">Play Games</p>
+            <p className="text-white/70 text-xs mt-0.5">Earn coins & win</p>
+          </button>
+          <button
+            onClick={() => navigate('/buy-ticket')}
+            className="flex-1 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-2xl p-4 shadow-lg text-left relative overflow-hidden group"
+          >
+            <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-white/10 rounded-full" />
+            <Ticket size={24} className="text-white mb-2" />
+            <p className="text-white font-bold">Buy Ticket</p>
+            <p className="text-white/70 text-xs mt-0.5">Enter to win big</p>
+          </button>
         </div>
 
         <div className="bg-gradient-to-r from-yellow-400 via-orange-400 to-amber-500 rounded-2xl p-5 mb-4 shadow-lg relative overflow-hidden">
@@ -81,10 +102,10 @@ export default function Home() {
               </div>
             </div>
             <button
-              onClick={() => toast('Visit your local agent to play')}
+              onClick={() => navigate('/buy-ticket')}
               className="mt-4 bg-white text-orange-600 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-orange-50 transition-colors shadow-md"
             >
-              Play Now
+              Buy Tickets
             </button>
           </div>
         </div>
@@ -97,10 +118,10 @@ export default function Home() {
             <h3 className="text-white font-bold text-lg">Quick 5</h3>
             <p className="text-2xl font-extrabold text-white mt-2">₹50,000</p>
             <button
-              onClick={() => toast('Visit your local agent to play')}
+              onClick={() => navigate('/buy-ticket')}
               className="mt-4 bg-white text-blue-600 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-blue-50 transition-colors shadow-md"
             >
-              Play Now
+              Buy Tickets
             </button>
           </div>
         </div>

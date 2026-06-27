@@ -7,6 +7,7 @@ export function DataProvider({ children }) {
   const [tickets, setTickets] = useState([]);
   const [notifications, setNotifications] = useState([]);
   const [winners, setWinners] = useState([]);
+  const [gameHistory, setGameHistory] = useState([]);
 
   const refreshTickets = useCallback(async () => {
     try {
@@ -36,8 +37,27 @@ export function DataProvider({ children }) {
     return res.data;
   }, []);
 
+  const playRealGame = useCallback(async (gameType, payload = {}) => {
+    const res = await api.post('/games/play', { gameType, ...payload });
+    return res.data;
+  }, []);
+
+  const refreshGameHistory = useCallback(async () => {
+    try {
+      const res = await api.get('/games/history');
+      setGameHistory(res.data.history || []);
+    } catch (e) {
+      console.error('refreshGameHistory error', e);
+    }
+  }, []);
+
   return (
-    <DataContext.Provider value={{ tickets, notifications, winners, refreshTickets, refreshNotifications, playGame, redeemCoins }}>
+    <DataContext.Provider value={{
+      tickets, notifications, winners, gameHistory,
+      refreshTickets, refreshNotifications,
+      playGame, redeemCoins,
+      playRealGame, refreshGameHistory
+    }}>
       {children}
     </DataContext.Provider>
   );

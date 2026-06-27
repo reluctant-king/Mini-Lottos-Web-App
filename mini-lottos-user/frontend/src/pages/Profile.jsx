@@ -80,9 +80,22 @@ export default function Profile() {
           </div>
         </div>
 
+        {user?.phone && (
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6 text-center">
+            <p className="text-xs font-semibold text-gray-500 mb-2">Your User QR Code</p>
+            <p className="text-[10px] text-gray-400 mb-3">Show this to your agent to link tickets</p>
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(user.phone)}`}
+              alt="User QR Code"
+              className="w-32 h-32 mx-auto"
+            />
+            <p className="text-xs font-mono font-bold text-gray-600 mt-2">{user.phone}</p>
+          </div>
+        )}
+
         <div className="mx-0 mb-6 bg-white rounded-2xl shadow divide-y divide-gray-100">
           <DetailRow icon={Mail} label="Email" value={user?.email || 'Not set'} />
-          <DetailRow icon={MapPin} label="Location" value={`${user?.district || 'Kochi'}, ${user?.state || 'Kerala'}`} />
+          <DetailRow icon={MapPin} label="Location" value={user?.district || user?.state ? `${user.district || ''}${user.district && user.state ? ', ' : ''}${user.state || ''}` : 'Not set'} />
           <DetailRow icon={Calendar} label="Date of Birth" value={user?.dob ? new Date(user.dob).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) : 'Not set'} />
           <DetailRow icon={UserIcon} label="Gender" value={user?.gender || 'Not set'} />
         </div>

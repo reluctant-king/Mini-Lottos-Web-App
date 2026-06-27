@@ -19,6 +19,12 @@ import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import EditProfile from './pages/EditProfile';
 import PrivacySecurity from './pages/PrivacySecurity';
+import GamesHub from './pages/games/GamesHub';
+import SlotMachine from './pages/games/SlotMachine';
+import DiceRoll from './pages/games/DiceRoll';
+import NumberGuess from './pages/games/NumberGuess';
+import SpinWheel from './pages/games/SpinWheel';
+import BuyTicket from './pages/games/BuyTicket';
 
 export default function App() {
   return (
@@ -38,6 +44,12 @@ export default function App() {
               <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
               <Route path="/rewards" element={<ProtectedRoute><Rewards /></ProtectedRoute>} />
               <Route path="/rewards/balance" element={<ProtectedRoute><RewardsBalance /></ProtectedRoute>} />
+              <Route path="/games" element={<ProtectedRoute><GamesHub /></ProtectedRoute>} />
+              <Route path="/games/slot-machine" element={<ProtectedRoute><SlotMachine /></ProtectedRoute>} />
+              <Route path="/games/dice-roll" element={<ProtectedRoute><DiceRoll /></ProtectedRoute>} />
+              <Route path="/games/number-guess" element={<ProtectedRoute><NumberGuess /></ProtectedRoute>} />
+              <Route path="/games/spin-wheel" element={<ProtectedRoute><SpinWheel /></ProtectedRoute>} />
+              <Route path="/buy-ticket" element={<ProtectedRoute><BuyTicket /></ProtectedRoute>} />
               <Route path="/help" element={<ProtectedRoute><Help /></ProtectedRoute>} />
               <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />

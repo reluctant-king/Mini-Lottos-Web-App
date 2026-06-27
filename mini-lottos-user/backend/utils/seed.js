@@ -2,6 +2,7 @@ const User = require('../models/User');
 const Ticket = require('../models/Ticket');
 const Draw = require('../models/Draw');
 const Notification = require('../models/Notification');
+const Game = require('../models/Game');
 
 const seedData = async () => {
   try {
@@ -18,7 +19,7 @@ const seedData = async () => {
       name: 'Arjun',
       district: 'Kochi',
       balance: 120.50,
-      coins: 18
+      coins: 50
     });
 
     await User.create({
@@ -142,6 +143,45 @@ const seedData = async () => {
         type: 'bonus',
         title: 'Daily Bonus',
         message: 'Earn double coins today by playing our Daily Quiz!'
+      }
+    ]);
+
+    await Game.insertMany([
+      {
+        name: 'Slot Machine',
+        type: 'slot-machine',
+        description: 'Spin the reels and match symbols to win big!',
+        icon: '🎰',
+        color: 'from-red-500 to-pink-600',
+        costPerPlay: 2,
+        isActive: true
+      },
+      {
+        name: 'Dice Roll',
+        type: 'dice-roll',
+        description: 'Predict the dice sum and win coins!',
+        icon: '🎲',
+        color: 'from-blue-500 to-cyan-600',
+        costPerPlay: 1,
+        isActive: true
+      },
+      {
+        name: 'Number Guess',
+        type: 'number-guess',
+        description: 'Guess the number 1-10 and win 8x!',
+        icon: '🔢',
+        color: 'from-purple-500 to-indigo-600',
+        costPerPlay: 1,
+        isActive: true
+      },
+      {
+        name: 'Spin the Wheel',
+        type: 'spin-wheel',
+        description: 'Spin and win up to 10 coins!',
+        icon: '🎡',
+        color: 'from-green-500 to-emerald-600',
+        costPerPlay: 1,
+        isActive: true
       }
     ]);
 
